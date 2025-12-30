@@ -1,0 +1,127 @@
+---
+title: Organizing Your Project Documentation
+description: Learn advanced techniques for structuring and maintaining documentation spaces to keep projects well-documented.
+---
+
+## Overview
+
+Organize your Руслан Мерзляков documentation space effectively to ensure scalability and ease of maintenance. You create custom hierarchies using nested pages and tags for quick navigation. Manage permissions to control access, import content from external sources seamlessly, and follow best practices to handle growing projects.
+
+<Callout kind="tip">
+  Start with a clear folder structure mirroring your project's architecture for intuitive navigation.
+</Callout>
+
+## Creating Custom Hierarchies and Tags
+
+Build a robust hierarchy by nesting pages and applying tags. You define top-level sections like `API`, `Guides`, and `Changelog`, then add subpages.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your documentation root and create folders for major sections.
+
+    ```
+    docs/
+    ├── api/
+    ├── guides/
+    └── changelog.mdx
+    ```
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Assign tags to pages using YAML frontmatter.
+
+````yaml
+tags: ["api", "reference", "v1.0"]
+````
+
+  </Step>
+  <Step title="Nest Pages" icon="layers">
+    Create subpages within folders, like `api/endpoints/users.mdx`.
+  </Step>
+</Steps>
+
+Use tags to filter content dynamically. For example, query pages with `{`tags: ["feature"]`}` in searches.
+
+## Managing Permissions and Access Levels
+
+Control who views and edits your documentation with role-based access.
+
+| Role          | View Access | Edit Access | Admin Access |
+|---------------|-------------|-------------|--------------|
+| Viewer        | ✅         | ❌         | ❌          |
+| Editor        | ✅         | ✅         | ❌          |
+| Admin         | ✅         | ✅         | ✅          |
+| Owner         | ✅         | ✅         | ✅          |
+
+<Tabs>
+  <Tab title="Team Permissions" icon="users">
+    Assign roles via the dashboard.
+
+    <CodeGroup tabs="CLI,Dashboard">
+    ````bash
+    ruslan permissions set --user team@example.com --role editor
+    ````
+    ```json
+    {
+      "user": "team@example.com",
+      "role": "editor"
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Public Access" icon="globe">
+    Enable public read access for open-source projects while restricting edits.
+  </Tab>
+</Tabs>
+
+<Callout kind="alert">
+  Regularly audit permissions to prevent unauthorized changes.
+</Callout>
+
+## Importing External Content
+
+Import Markdown, PDFs, or Git repos to populate your space quickly.
+
+<Expandable title="Import from GitHub" default-open="true">
+  Clone external repos directly.
+
+  ```bash
+  ruslan import --repo https://github.com/user/project-docs.git --path docs/external/
+  ```
+
+  This preserves structure and frontmatter.
+</Expandable>
+
+<Expandable title="Batch Import Markdown">
+  Upload multiple files via CLI.
+
+  ```bash
+  ruslan import-md --folder ./imported-docs --target docs/guides/
+  ```
+</Expandable>
+
+## Best Practices for Scalable Doc Management
+
+Scale your documentation as your project grows.
+
+<Columns cols={3}>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Use branches for versioned docs, like `v1.0` and `main`.
+  </Card>
+  <Card title="Search Optimization" icon="search" href="#">
+    Add descriptive titles and tags for better discoverability.
+  </Card>
+  <Card title="Automation" icon="zap" href="#">
+    Set up CI/CD to auto-publish on merges.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="Handle Breaking Changes">
+    Tag releases with `{["breaking"]}` and use redirects for old pages.
+  </Expandable>
+  <Expandable title="Collaborator Onboarding">
+    Create a `CONTRIBUTING.mdx` with guidelines.
+  </Expandable>
+</ExpandableGroup>
+
+Follow these techniques to maintain organized, accessible documentation that evolves with your Руслан Мерзляков project.

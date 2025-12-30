@@ -1,0 +1,142 @@
+---
+title: Changelog
+description: Track the latest updates, new features, and improvements in Руслан Мерзляков.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases in Руслан Мерзляков. You receive new features, performance improvements, and bug fixes regularly. Review the details below to see what's changed and how it impacts your documentation workflow.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for teams to edit docs simultaneously
+- Introduced custom themes with your brand color `#3B82F6` support
+- New search filters for topics, tags, and versions
+
+## Improvements
+
+- Enhanced page load speeds by `>30%`
+- Better mobile responsiveness for all documentation pages
+
+## Bug Fixes
+
+- Fixed markdown parsing errors with nested lists
+- Resolved export issues for PDF and HTML formats
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated version history with diff viewer
+- Added API for programmatic doc management at `https://api.example.com/docs`
+
+## Bug Fixes
+
+- Corrected frontmatter validation for YAML parsing
+- Fixed link preview generation for external URLs
+
+## Improvements
+
+- Optimized image handling with automatic lazy loading
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation editor with MDX support
+- YAML frontmatter for SEO and navigation
+- Built-in component library for rich pages
+
+## Breaking Changes
+
+- Updated default theme – migrate custom CSS if needed
+
+## Initial Setup
+
+- First release with full project organization tools
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update your Руслан Мерзляков instance and apply the latest changes.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run the version check command in your project root.
+    
+````bash
+npx ruslan-merzlyakov version
+````
+  </Step>
+  
+  <Step title="Update Package" icon="download">
+    <Tabs>
+      <Tab title="npm" icon="npm">
+````bash
+npm update ruslan-merzlyakov
+````
+      </Tab>
+      <Tab title="yarn" icon="yarn">
+````bash
+yarn upgrade ruslan-merzlyakov
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Restart Server" icon="refresh-cw">
+    Restart your documentation server to load new features.
+    
+````bash
+npm run dev
+````
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, review your custom components for compatibility with v1.2.0 changes. Test exports to ensure no regressions.
+</Callout>
+
+## Upcoming Changes
+
+<Expandable title="Preview v1.3.0 Features" default-open="false">
+
+You can expect AI-powered content suggestions and advanced analytics in the next release. Prepare by enabling beta features in your config:
+
+````json
+{
+  "features": {
+    "beta_ai": true,
+    "analytics": "https://api.example.com/analytics"
+  }
+}
+````
+
+</Expandable>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="GitHub Releases" icon="github" href="https://github.com/ruslan-merzlyakov/docs/releases" target="_blank">
+    View all tagged releases and download assets.
+  </Card>
+  
+  <Card title="Migration Guide" icon="book-open" href="#upgrade-instructions">
+    Step-by-step migration from v1.0 to latest.
+  </Card>
+  
+  <Card title="Report Issues" icon="bug" href="https://github.com/ruslan-merzlyakov/docs/issues" target="_blank">
+    Found a bug? Submit it here.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Subscribe to the changelog RSS at `/changelog.xml` or join our Discord for instant notifications on new releases.
+</Callout>

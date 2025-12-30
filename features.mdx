@@ -1,0 +1,114 @@
+---
+title: Core Features of Руслан Мерзляков
+description: Explore the essential capabilities of the platform for effective documentation management and collaboration.
+---
+
+## Overview
+
+Руслан Мерзляков provides powerful tools to streamline your documentation workflow. You organize content into structured spaces, collaborate seamlessly with teams, track changes through version history, and leverage search and export options for maximum productivity. These core features ensure you maintain organized, up-to-date docs without complexity.
+
+## Key Features
+
+Discover the essential capabilities at a glance.
+
+<Columns cols={2}>
+  <Card title="Organize Documents" icon="folder" href="#organizing">
+    Structure your content into spaces and folders for easy navigation.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Edit docs together in real-time with role-based permissions.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#versions">
+    Track revisions and restore previous versions effortlessly.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#search-export">
+    Find content quickly and export in multiple formats.
+  </Card>
+</Columns>
+
+## Organizing Documents into Spaces and Folders
+
+Create hierarchical structures to keep your documentation tidy.
+
+<Steps>
+  <Step title="Create a Space" icon="globe">
+    Navigate to the dashboard and click "New Space". Enter a name like "Project Docs" and select a description.
+  </Step>
+  <Step title="Add Folders" icon="folder-plus">
+    Inside the space, select "New Folder". Name it "API Reference" or "User Guides".
+  </Step>
+  <Step title="Upload Documents" icon="upload">
+    Drag and drop Markdown files or create new pages directly.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use nested folders for deep hierarchies, like `Spaces > Project > API > Endpoints`.
+</Callout>
+
+## Collaboration Tools for Team Editing
+
+Invite teammates and work together efficiently.
+
+<Tabs>
+  <Tab title="Invite Members" icon="user-plus">
+    Go to space settings and add emails. Assign roles: Admin, Editor, Viewer.
+  </Tab>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously with live cursors and conflict resolution.
+  </Tab>
+  <Tab title="Comments & Mentions" icon="message-circle">
+    Highlight text, add `@username` mentions, and resolve threads.
+  </Tab>
+</Tabs>
+
+## Version History and Revisions
+
+Never lose work with automatic versioning.
+
+Every edit creates a new revision. View the history timeline, compare changes, and restore any version.
+
+<Expandable title="Advanced Revision Workflow" default-open="false">
+
+  ```mermaid
+  graph TD
+      A[Edit Document] --> B[Auto-Save Revision]
+      B --> C[View History]
+      C --> D[Compare Changes]
+      D --> E[Restore Version]
+      E --> A
+  ```
+
+  Use diffs to spot `{added}`, `{removed}`, or `{modified}` content precisely.
+
+</Expandable>
+
+## Search and Export Functionalities
+
+Quickly locate and share your docs.
+
+- **Global Search**: Type keywords to find across all spaces. Filters by space, folder, or type.
+- **Export Options**: PDF, Markdown, HTML.
+
+<CodeGroup tabs="Markdown,PDF">
+  ```bash
+  curl -X POST https://api.example.com/export \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -d '{"spaceId": "space-123", "format": "markdown"}'
+  ```
+  ```bash
+  curl -X POST https://api.example.com/export \
+    -H "Authorization: Bearer YOUR_TOKEN" \
+    -d '{"spaceId": "space-123", "format": "pdf"}'
+  ```
+</CodeGroup>
+
+| Feature | Search | Export Formats |
+|---------|--------|----------------|
+| Spaces  | Full-text | Markdown, PDF |
+| Folders | Filtered | HTML, ZIP     |
+| Pages   | Regex support | JSON metadata |
+
+<Callout kind="info">
+  Exports include version history for audits. Integrate with CI/CD for automated exports.
+</Callout>
